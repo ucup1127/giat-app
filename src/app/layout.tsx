@@ -6,7 +6,7 @@ import { getDictionary } from "@/lib/i18n";
 import { LocaleProvider } from "@/lib/i18n/context";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { AuthProvider } from "@/components/AuthProvider";
-//import { Navbar as _unusedNav } from "@/components/Navbar";
+import { Navbar as _unusedNav } from "@/components/Navbar";
 import { AppChrome } from "@/components/AppChrome";
 import { getSession } from "@/lib/auth";
 
