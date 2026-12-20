@@ -1,0 +1,148 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Locale {
+  id
+  en
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum ActivityCategory {
+  TRIP
+  SPORTS
+  TOURING
+  CREATIVE
+  MEETUP
+  OTHER
+}
+
+enum ActivityStatus {
+  OPEN
+  FULL
+  CLOSED
+  COMPLETED
+}
+
+enum ParticipantStatus {
+  CONFIRMED
+  WAITLIST
+  CANCELLED
+}
+
+enum PaymentStatus {
+  UNPAID
+  DP
+  PAID
+}
+
+model User {
+  id           String        @id @default(cuid())
+  name         String
+  email        String        @unique
+  phone        String?
+  passwordHash String
+  locale       Locale        @default(id)
+  role         Role          @default(USER)
+  avatarUrl    String?
+  createdAt    DateTime      @default(now())
+
+  hostedActivities Activity[]    @relation("HostActivities")
+  participations   Participant[] @relation("UserParticipations")
+}
+
+model Activity {
+  id              String           @id @default(cuid())
+  slug            String           @unique
+  hostId          String
+  title           String
+  category        ActivityCategory @default(OTHER)
+  description     String
+  location        String
+  eventDate       DateTime
+  maxQuota        Int
+  feePerPerson    Int              @default(0)
+  paymentInfoJson Json?
+  status          ActivityStatus   @default(OPEN)
+  createdAt       DateTime         @default(now())
+
+  host         User              @relation("HostActivities", fields: [hostId], references: [id], onDelete: Cascade)
+  participants Participant[]
+  taskItems    TaskItem[]
+  expenses     Expense[]
+  messages     ActivityMessage[]
+
+  @@index([slug])
+  @@index([hostId])
+  @@index([category])
+  @@index([status])
+}
+
+model Participant {
+  id            String            @id @default(cuid())
+  activityId    String
+  userId        String?
+  name          String
+  contact       String
+  status        ParticipantStatus @default(CONFIRMED)
+  paymentStatus PaymentStatus     @default(UNPAID)
+  amountPaid    Int               @default(0)
+  assignedTask  String?
+  joinedAt      DateTime          @default(now())
+
+  activity Activity @relation(fields: [activityId], references: [id], onDelete: Cascade)
+  user     User?    @relation("UserParticipations", fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([activityId])
+  @@index([userId])
+}
+
+model TaskItem {
+  id           String   @id @default(cuid())
+  activityId   String
+  title        String
+  assigneeName String?
+  isCompleted  Boolean  @default(false)
+  createdAt    DateTime @default(now())
+
+  activity Activity @relation(fields: [activityId], references: [id], onDelete: Cascade)
+
+  @@index([activityId])
+}
+
+model Expense {
+  id         String   @id @default(cuid())
+  activityId String
+  title      String
+  amount     Int
+  paidBy     String
+  receiptUrl String?
+  createdAt  DateTime @default(now())
+
+  activity Activity @relation(fields: [activityId], references: [id], onDelete: Cascade)
+
+  @@index([activityId])
+}
+
+model ActivityMessage {
+  id         String   @id @default(cuid())
+  activityId String
+  userId     String?
+  senderName String
+  isHost     Boolean  @default(false)
+  content    String
+  createdAt  DateTime @default(now())
+
+  activity Activity @relation(fields: [activityId], references: [id], onDelete: Cascade)
+
+  @@index([activityId, createdAt])
+}

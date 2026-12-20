@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-muted: #f1f5f9;
+  --ink: #0f172a;
+  --ink-muted: #64748b;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --accent: #ea580c;
+  --accent-hover: #c2410c;
+  --accent-soft: #fff7ed;
+  --ok: #059669;
+  --ok-soft: #ecfdf5;
+  --warn: #d97706;
+  --warn-soft: #fffbeb;
+  --danger: #e11d48;
+  --danger-soft: #fff1f2;
+}
+
+.dark {
+  --bg: #09090b;
+  --surface: #111113;
+  --surface-muted: #18181b;
+  --ink: #f8fafc;
+  --ink-muted: #94a3b8;
+  --border: #27272a;
+  --border-strong: #3f3f46;
+  --accent: #f97316;
+  --accent-hover: #fb923c;
+  --accent-soft: rgba(249, 115, 22, 0.14);
+  --ok: #34d399;
+  --ok-soft: rgba(16, 185, 129, 0.14);
+  --warn: #fbbf24;
+  --warn-soft: rgba(245, 158, 11, 0.14);
+  --danger: #fb7185;
+  --danger-soft: rgba(244, 63, 94, 0.14);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  letter-spacing: -0.025em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--accent) 22%, transparent);
+  color: var(--ink);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom SweetAlert2 Modern Editorial Theme */
+.swal2-container.giat-swal-backdrop {
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.swal2-popup.giat-swal-popup {
+  font-family: var(--font-sans);
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 1.75rem;
+  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.18);
+}
+
+.dark .swal2-popup.giat-swal-popup {
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.65);
+}
+
+.swal2-popup.giat-swal-popup .swal2-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  padding: 0;
+  margin-top: 0.75rem;
+}
+
+.swal2-popup.giat-swal-popup .swal2-html-container {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+  margin: 0.5rem 0 0;
+}
+
+.swal2-popup.giat-swal-popup .swal2-actions {
+  margin-top: 1.5rem;
+  gap: 0.5rem;
+}
+
+.giat-swal-confirm {
+  border-radius: 0.75rem !important;
+  background-color: var(--accent) !important;
+  color: #ffffff !important;
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  padding: 0.65rem 1.25rem !important;
+  border: none !important;
+  box-shadow: none !important;
+  transition: background-color 150ms ease !important;
+}
+
+.giat-swal-confirm:hover {
+  background-color: var(--accent-hover) !important;
+}
+
+.giat-swal-confirm-danger {
+  border-radius: 0.75rem !important;
+  background-color: var(--danger) !important;
+  color: #ffffff !important;
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  padding: 0.65rem 1.25rem !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.giat-swal-cancel {
+  border-radius: 0.75rem !important;
+  background-color: var(--surface-muted) !important;
+  color: var(--ink) !important;
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  padding: 0.65rem 1.25rem !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: none !important;
+}
+
+/* Toast style */
+.swal2-popup.giat-swal-toast {
+  font-family: var(--font-sans);
+  border-radius: 0.875rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0.75rem 1rem;
+  box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.14);
+}
+
+.dark .swal2-popup.giat-swal-toast {
+  box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.55);
+}
+
+.swal2-popup.giat-swal-toast .swal2-title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0;
+}
